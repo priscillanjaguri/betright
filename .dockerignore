@@ -1,0 +1,11 @@
+*
+!pipeline.py
+!feature_store.py
+!benchmark.py
+!enrichment.py
+!dashboard.html
+!app.py
+!requirements.txt
+!requirements-arm64.txt
+
+!serving.py

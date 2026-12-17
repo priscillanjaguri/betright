@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: football
+    static_configs:
+      - targets: ["worker:8000"]

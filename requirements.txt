@@ -1,0 +1,16 @@
+beautifulsoup4==4.13.5
+requests>=2.32.4,<3
+pandas==2.2.3
+scikit-learn==1.6.1
+mlflow==3.5.1
+evidently==0.7.15
+prometheus-client>=0.21,<1
+sqlalchemy>=2.0.40,<2.1
+xgboost-cpu==3.0.4; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.0.4; sys_platform != "linux" or platform_machine != "x86_64"
+lightgbm==4.6.0
+catboost==1.2.8
+scipy>=1.13,<1.17
+optuna==4.5.0
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

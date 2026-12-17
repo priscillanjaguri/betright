@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: betright
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-web.txt -r published/model-requirements.txt && python publish.py restore
+    startCommand: python -m uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/features
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.14"
+      - key: BETRIGHT_PUBLIC
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"

@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Football
+    type: file
+    options:
+      path: /boards

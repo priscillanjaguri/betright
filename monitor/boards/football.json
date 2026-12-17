@@ -1,0 +1,597 @@
+{
+  "title": "Football · Pipeline health",
+  "uid": "football",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 12,
+      "title": "MAE - lower is better",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 8,
+        "w": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_mae",
+          "legendFormat": "Validation"
+        },
+        {
+          "refId": "B",
+          "expr": "football_baseline_mae",
+          "legendFormat": "Venue baseline"
+        },
+        {
+          "refId": "C",
+          "expr": "football_live_mae",
+          "legendFormat": "Live"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "custom": {
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "RMSE - lower is better",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "h": 8,
+        "w": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_rmse",
+          "legendFormat": "Validation"
+        },
+        {
+          "refId": "B",
+          "expr": "football_baseline_rmse",
+          "legendFormat": "Venue baseline"
+        },
+        {
+          "refId": "C",
+          "expr": "football_live_rmse",
+          "legendFormat": "Live"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "custom": {
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "R² - higher is better",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "h": 8,
+        "w": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_r2",
+          "legendFormat": "Validation"
+        },
+        {
+          "refId": "B",
+          "expr": "football_baseline_r2",
+          "legendFormat": "Venue baseline"
+        },
+        {
+          "refId": "C",
+          "expr": "football_live_r2",
+          "legendFormat": "Live"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "custom": {
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "title": "Walk-forward MAE",
+      "id": 20,
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 8,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_cv_mae",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "title": "Walk-forward RMSE",
+      "id": 21,
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 8,
+        "w": 8,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_cv_rmse",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "title": "Walk-forward R²",
+      "id": 22,
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 8,
+        "w": 8,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_cv_r2",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "title": "Walk-forward Poisson deviance",
+      "id": 23,
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_cv_deviance",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "title": "Selected model",
+      "id": 24,
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 4,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "textMode": "name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_selected == 1",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Worker reachable",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"football\"}",
+          "legendFormat": "Worker reachable"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Last run failed",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 22,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_failed",
+          "legendFormat": "Last run failed"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Hours since success",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 22,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(time()-football_last_success_timestamp_seconds)/3600",
+          "legendFormat": "Hours since success"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Stored matches",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_matches",
+          "legendFormat": "Stored matches"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Upcoming matches",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 29,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_forecasts",
+          "legendFormat": "Upcoming matches"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Run duration (s)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 29,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_duration_seconds",
+          "legendFormat": "Run duration (s)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Poisson deviance",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_deviance",
+          "legendFormat": "Poisson deviance"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Drifting feature fraction",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 36,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "football_drift_share",
+          "legendFormat": "Drifting feature fraction"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Completed live forecasts",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 36,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "football_live_matches",
+          "refId": "A",
+          "legendFormat": "Matches"
+        }
+      ]
+    }
+  ]
+}
